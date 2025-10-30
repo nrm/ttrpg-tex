@@ -119,7 +119,10 @@ def main():
         logger.error(f"Failed to initialize Ollama client: {e}")
         return 1
 
-    converter = MDtoLaTeXConverter(ollama_client)
+    # Initialize converter with configured parameters
+    max_input_tokens = config_loader.get('api.max_input_tokens', 4096)
+    system_prompt = config_loader.get('api.system_prompt', "")
+    converter = MDtoLaTeXConverter(ollama_client, max_input_tokens=max_input_tokens, system_prompt=system_prompt)
 
     # Convert files
     latex_content = ""

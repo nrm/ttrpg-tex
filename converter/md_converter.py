@@ -14,14 +14,21 @@ logger = logging.getLogger(__name__)
 class MDtoLaTeXConverter:
     """Convert Markdown to LaTeX using LLM."""
 
-    def __init__(self, ollama_client: OllamaClient):
+    def __init__(self, ollama_client: OllamaClient, max_input_tokens: int = 4096, system_prompt: str = ""):
         """Initialize converter.
 
         Args:
             ollama_client: Configured OllamaClient instance
+            max_input_tokens: Maximum tokens for input text (default 4096)
+            system_prompt: System prompt for LLM (configurable for flexibility)
         """
         self.llm = ollama_client
+        self.max_input_tokens = max_input_tokens
+        # Approximate conversion: 1 token ≈ 3.5 chars for Russian text
+        self.max_chunk_chars = int(max_input_tokens * 3.5)
+        self.system_prompt = system_prompt or "Convert the following Markdown to LaTeX."
         self.conversion_cache = {}
+        logger.info(f"Converter initialized: max_input_tokens={max_input_tokens}, max_chars={self.max_chunk_chars}")
 
     def convert_file(self, filepath: str, auto_fix_tables: bool = True) -> str:
         """Convert single Markdown file to LaTeX.
@@ -130,8 +137,8 @@ class MDtoLaTeXConverter:
         Returns:
             LaTeX content
         """
-        # Split content into chunks
-        chunks = self._split_into_chunks(markdown_content)
+        # Split content into chunks based on configured token limit
+        chunks = self._split_into_chunks(markdown_content, max_chars=self.max_chunk_chars)
         latex_parts = []
 
         for chunk_idx, chunk in enumerate(chunks):
