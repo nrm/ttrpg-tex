@@ -116,8 +116,7 @@ ttrpg-tex/
 │   └── validation_report.json # Отчет валидации
 │
 ├── build.py                  # Главный скрипт сборки
-├── validate.py               # Скрипт валидации
-└── demo_build.py             # Демонстрация системы
+└── validate.py               # Скрипт валидации
 ```
 
 ## 🔧 Команды (Makefile)
@@ -141,7 +140,6 @@ make build-single        # Собрать один файл
 make clean               # Очистить артефакты
 
 # Разработка
-make demo                # Запустить демонстрацию
 make logs                # Просмотреть последние логи
 make test                # Запустить тесты
 ```
@@ -247,19 +245,30 @@ docker run --rm -v $(pwd)/build:/data/build \
 
 ## 🚦 Статус проекта
 
-| Фаза | Статус | Описание |
-|------|--------|---------|
-| 0 | ✅ Завершено | Валидация MD файлов |
-| 1 | ✅ Завершено | Docker + базовая конвертация |
-| 2 | ⏳ В планах | Гибридная конвертация (mistune + шаблоны) |
-| 3 | ⏳ В планах | Автоматизация и полировка |
+| Фаза | Статус | Прогресс |
+|------|--------|----------|
+| 0: Инициализация | ✅ 100% | Git, структура, Makefile, документация |
+| 1: Ollama + Config | ✅ 95% | ConfigLoader, OllamaClient с retry логикой |
+| 2: Валидация | ✅ 100% | Все правила работают, поддержка кириллицы |
+| 3: Конвертация | ✅ 90% | MD → LaTeX, таблицы, логирование |
+
+**Последние улучшения (Quick Wins):**
+- ✅ Retry логика с exponential backoff в OllamaClient
+- ✅ Файловое логирование (build/logs/converter.log)
+- ✅ Универсальная очистка LLM ответов
+- ✅ Поддержка кириллицы в валидации
+- ✅ Унифицированные артефакты (output.tex)
+- ✅ Конфигурируемый system_prompt
 
 ## 📝 Логирование
 
-Логи сохраняются в `build/logs/converter.log`
+Логи автоматически сохраняются в `build/logs/converter.log` (RotatingFileHandler, max 10MB)
 
 ```bash
-# Просмотреть последние 50 строк
+# Просмотреть последние логи
+make logs
+
+# Или вручную
 tail -50 build/logs/converter.log
 
 # Поиск ошибок
@@ -269,29 +278,29 @@ grep ERROR build/logs/converter.log
 grep "INFO\|ERROR\|WARNING" build/logs/converter.log | wc -l
 ```
 
-## 🔑 Переменные окружения
-
-Переменные окружения можно установить перед запуском скрипта (они переопределяют значения из `.env`):
-
-```bash
-# Ollama URL
-export OLLAMA_URL=http://172.20.180.215:11434/v1
-
-# Модель Ollama
-export OLLAMA_MODEL=gemma3:27b
-
-# Timeout для Ollama запросов
-export OLLAMA_TIMEOUT=120
+### Логирование настраивается через `.env`:
+```yaml
+logging:
+  level: INFO              # DEBUG для подробных логов
+  format: "[%(levelname)s] %(asctime)s - %(name)s - %(message)s"
+  file: build/logs/converter.log
 ```
 
 ## 🐛 Troubleshooting
 
 ### Проблема: Timeout при подключении к Ollama
 
-**Решение**: Увеличить `response_timeout_seconds` в `.env`
+**Решение 1**: Система автоматически повторяет запрос 3 раза с exponential backoff (1s, 2s, 4s)
+
+**Решение 2**: Увеличить `response_timeout_seconds` в `.env` если сервер медленный
 ```yaml
 api:
   response_timeout_seconds: 180  # увеличить с 120
+```
+
+**Решение 3**: Увеличить `max_retries` (макс 3)
+```python
+# В build.py: OllamaClient(url, model, ..., max_retries=5)
 ```
 
 ### Проблема: Docker образ не найден
@@ -303,9 +312,28 @@ docker build -t ttrpg-latex:latest .
 
 ### Проблема: LaTeX ошибки в PDF
 
-**Решение**: Проверить `build/output.log` и `build/output.tex`
+**Решение**: Проверить логи и сгенерированный LaTeX
 ```bash
-cat build/output.log | grep "^!"
+# Просмотреть логи конвертации
+make logs
+
+# Проверить сгенерированный LaTeX
+cat build/output.tex
+
+# Проверить ошибки XeLaTeX
+tail -100 build/output.log | grep -A5 "^!"
+```
+
+### Проблема: Retry логика не работает
+
+**Решение**: Проверить что OllamaClient инициализирован с правильными параметрами:
+```python
+ollama_client = OllamaClient(
+    url=api_config['url'],
+    model=api_config['model'],
+    timeout=api_config.get('response_timeout_seconds', 120),
+    max_retries=3  # убедитесь что есть
+)
 ```
 
 ## 📚 Дополнительные ресурсы
