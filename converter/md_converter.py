@@ -61,6 +61,8 @@ class MDtoLaTeXConverter:
     def _fix_tables(self, content: str) -> str:
         """Auto-fix common markdown table issues.
 
+        Ignores code blocks (``` ... ```) to avoid false positives.
+
         Args:
             content: Markdown content
 
@@ -70,9 +72,22 @@ class MDtoLaTeXConverter:
         lines = content.split('\n')
         fixed_lines = []
         in_table = False
+        in_code_block = False
         table_lines = []
 
         for i, line in enumerate(lines):
+            # Track code blocks
+            if line.strip().startswith('```'):
+                in_code_block = not in_code_block
+                fixed_lines.append(line)
+                continue
+
+            # Skip table detection inside code blocks
+            if in_code_block:
+                fixed_lines.append(line)
+                continue
+
+            # Table detection (outside code blocks)
             if '|' in line and not in_table:
                 # Start of table
                 in_table = True
@@ -146,7 +161,9 @@ class MDtoLaTeXConverter:
 
             # Create conversion prompt
             prompt = self._create_conversion_prompt(chunk)
-            system = """You are a Markdown to LaTeX converter for TTRPG (tabletop RPG) books.
+
+            # Use configured system prompt or fallback to default
+            system = self.system_prompt or """You are a Markdown to LaTeX converter for TTRPG (tabletop RPG) books.
 Convert Markdown to LaTeX that:
 - Preserves document structure and hierarchy
 - Uses proper LaTeX formatting for Russian text
@@ -232,7 +249,12 @@ LaTeX output:"""
 
     @staticmethod
     def _clean_latex_response(response: str) -> str:
-        """Clean LaTeX response from markdown fence markers.
+        """Clean LaTeX response from markdown fence markers and prelude.
+
+        Removes:
+        - Markdown code fences (```latex, ```tex, ``` etc)
+        - LaTeX preambule (\documentclass, \usepackage, \begin{document})
+        - Duplicate package definitions
 
         Args:
             response: Raw LLM response
@@ -240,10 +262,31 @@ LaTeX output:"""
         Returns:
             Cleaned LaTeX content
         """
-        # Remove markdown fences
-        response = re.sub(r'```latex\n?', '', response)
+        # Remove markdown fences (any language specifier or none)
+        # Matches: ```latex, ```tex, ```LaTeX, ```, etc
+        response = re.sub(r'```(?:[a-zA-Z]*)\n?', '', response)
         response = re.sub(r'```\n?', '', response)
 
+        # Remove LaTeX documentclass and related preamble
+        response = re.sub(r'\\documentclass\{[^}]*\}.*?(?=\\begin{document}|$)', '', response, flags=re.DOTALL)
+        response = re.sub(r'\\usepackage(\[[^\]]*\])?\{[^}]*\}\n?', '', response)
+        response = re.sub(r'\\begin{document}\n?', '', response)
+        response = re.sub(r'\\end{document}\n?', '', response)
+
+        # Remove duplicate usepackage commands
+        lines = response.split('\n')
+        seen_packages = set()
+        cleaned_lines = []
+        for line in lines:
+            match = re.match(r'\\usepackage\{([^}]*)\}', line)
+            if match:
+                pkg = match.group(1)
+                if pkg in seen_packages:
+                    continue  # Skip duplicate
+                seen_packages.add(pkg)
+            cleaned_lines.append(line)
+
+        response = '\n'.join(cleaned_lines)
         return response.strip()
 
     @staticmethod

@@ -2,10 +2,12 @@
 
 > Профессиональный план разработки системы конвертации TTRPG книг с четкими критериями качества, реалистичными оценками и практическими примерами
 
-**Версия:** 2.0
+**Версия:** 2.1
 **Дата создания:** 2025-10-30
+**Последнее обновление:** 2025-10-30 (добавлен текущий статус и Quick Wins)
 **Базовые технологии:** Python 3.8+, Docker, Ollama (gemma3:27b), XeLaTeX
 **Реалистичная оценка:** 6-9 недель (1-2 разработчика)
+**Текущий прогресс:** ~60% базового функционала, требуется критичные исправления
 
 ---
 
@@ -80,7 +82,280 @@
 
 ---
 
-## Фаза 0: Инициализация Проекта (1-2 дня)
+## 📊 ТЕКУЩЕЕ СОСТОЯНИЕ ПРОЕКТА (2025-10-30)
+
+### ✅ ЧТО УЖЕ РАБОТАЕТ
+
+#### Фаза 0: Инициализация — 100% ✅
+- ✅ Git репозиторий инициализирован
+- ✅ Структура директорий создана (converter/, validator/, tests/, templates/, input_md/)
+- ✅ pyproject.toml с зависимостями
+- ✅ .env конфигурация (YAML формат)
+- ✅ Makefile с командами (install, validate, build, clean, test, logs)
+- ✅ Базовая документация (README.md, CLAUDE.md)
+- ✅ .gitignore настроен
+
+#### Фаза 1: Ollama Client + Configuration — 70% 🟡
+**Что работает:**
+- ✅ ConfigLoader читает YAML из `.env`
+- ✅ ConfigLoader.get() с dot notation (api.url, validation.enabled)
+- ✅ OllamaClient работает, отправляет запросы
+- ✅ Health check реализован
+- ✅ Статистика (request_count, total_tokens)
+
+**Что НЕ работает (критично!):**
+- ❌ **НЕТ retry логики с exponential backoff** (сейчас только 1 попытка!)
+- ❌ Нет переопределения через env переменные (OLLAMA_URL, OLLAMA_MODEL)
+- ❌ Нет валидации обязательных полей конфига
+- ❌ timeout=30s вместо 120s из конфига
+
+#### Фаза 2: Валидация Markdown — 90% 🟡
+**Что работает:**
+- ✅ Все правила валидации реализованы:
+  - ✅ check_header_hierarchy
+  - ✅ check_hex_codes (с детекцией дубликатов)
+  - ✅ check_table_structure
+  - ✅ check_dice_notation
+  - ✅ check_stat_block_completeness
+- ✅ CLI скрипт validate.py с аргументами
+- ✅ JSON отчеты (build/validation_report.json)
+- ✅ Console summary с эмоджи
+- ✅ LLM-валидация таблиц (опционально через --llm)
+- ✅ ValidationReport с метриками
+
+**Баги (требуют исправления):**
+- 🐛 **Детектор таблиц наивен**: реагирует на `|` в код-блоках (validator/validate.py:192)
+- 🐛 **Стат-блоки только латиница**: regex `[A-Z]` не ловит кириллицу (validator/rules.py:292)
+- 🐛 **LLM validation: suggestions vs suggestion**: промпт просит массив, код берет строку (validator/validate.py:169, 239)
+- 🐛 **files_checked неверен**: всегда `len(self.files_order)`, даже для одного файла (validator/validate.py:281)
+
+#### Фаза 3: Базовая Конвертация MD→LaTeX — 60% 🟡
+**Что работает:**
+- ✅ MDtoLaTeXConverter реализован
+- ✅ Разбиение на чанки по символам
+- ✅ Вызов LLM для конвертации
+- ✅ Автофикс таблиц (_fix_tables)
+- ✅ Fallback конвертация (_basic_convert)
+- ✅ build.py собирает PDF end-to-end:
+  - Конвертирует MD → отдельные chapter_XX.tex
+  - Создает main.tex с \input{output/chapter_XX.tex}
+  - Компилирует XeLaTeX (Docker или локально)
+  - Генерирует build/output.pdf (46KB, работает!)
+
+**Критичные проблемы:**
+- 🔴 **Несоответствие артефактов**: build.py пишет `main.tex`, docker-compose.yml ожидает `output.tex`
+- 🔴 **system_prompt игнорируется**: хардкод в md_converter.py:149, не использует self.system_prompt
+- 🔴 **Нет файлового логирования**: build.py и validate.py только в консоль, но Makefile ожидает `build/logs/converter.log`
+- 🔴 **Очистка LLM ответов хрупкая**: только ````latex`, а нужно универсально (md_converter.py:243-247)
+- 🔴 **Постобработка LaTeX не реализована**: _post_process_latex() пустая (md_converter.py:274-287)
+- 🔴 **conversion_cache не используется**: поле есть, но кэш не работает (md_converter.py:30)
+
+### 🎯 ЧТО НУЖНО СДЕЛАТЬ
+
+Согласно CODE_AUDIT.md и анализу кода, приоритеты:
+
+---
+
+## ⚡ QUICK WINS — Критичные Исправления (НАЧАТЬ ЗДЕСЬ!)
+
+**Приоритет:** КРИТИЧЕСКИЙ
+**Время:** 2-3 часа
+**Цель:** Устранить баги, мешающие стабильной работе
+
+### QW-1: Унифицировать артефакты сборки ✅
+
+**Проблема:**
+```python
+# build.py:163 создает:
+main_tex = build_dir / 'main.tex'
+
+# docker-compose.yml ожидает:
+xelatex ./build/output.tex
+
+# Конфликт!
+```
+
+**Решение:**
+- [ ] В build.py изменить `main_tex` на `output_tex`
+- [ ] Проверить docker-compose.yml и Makefile синхронизированы
+- [ ] Обновить README.md
+
+**Файлы:** build.py:163, docker-compose.yml:13
+
+---
+
+### QW-2: Включить файловое логирование ✅
+
+**Проблема:**
+- Логи только в консоль
+- Makefile команда `make logs` ожидает `build/logs/converter.log`
+- .env конфигурирует `logging.file`, но не используется
+
+**Решение:**
+- [ ] Создать helper `setup_logging(config)` в converter/
+- [ ] Добавить RotatingFileHandler
+- [ ] Использовать в build.py и validate.py
+- [ ] Проверить `make logs` работает
+
+**Файлы:** build.py:11-16, validate.py:10-14, новый converter/logging_setup.py
+
+---
+
+### QW-3: Использовать system_prompt из конфига ✅
+
+**Проблема:**
+```python
+# converter/md_converter.py:149-157
+system = """You are a Markdown to LaTeX converter..."""  # ХАРДКОД!
+# self.system_prompt из __init__ игнорируется
+```
+
+**Решение:**
+- [ ] Заменить хардкод на `self.system_prompt`
+- [ ] Fallback на дефолтный промпт если конфиг пуст
+- [ ] Добавить валидацию промпта
+
+**Файлы:** converter/md_converter.py:149-157
+
+---
+
+### QW-4: Универсальная очистка LLM ответов ✅
+
+**Проблема:**
+```python
+# converter/md_converter.py:243-247
+response = re.sub(r'```latex\n?', '', response)  # Только latex!
+# Не обрабатывает: ```tex, ```LATEX, ```LaTeX, ``` без языка
+```
+
+**Решение:**
+- [ ] Универсальный regex для любых fences
+- [ ] Удалять преамбулу (`\documentclass`, `\begin{document}`)
+- [ ] Тесты с разными вариантами ответов
+
+**Файлы:** converter/md_converter.py:234-247
+
+---
+
+### QW-5: Исправить LLM validation suggestions ✅
+
+**Проблема:**
+```python
+# validator/validate.py:239 промпт:
+"suggestions": ["list of fixes"],  # МАССИВ
+
+# validator/validate.py:169 код:
+suggestion=validation_result.get('suggestion', '')  # СТРОКА!
+```
+
+**Решение:**
+- [ ] Изменить промпт на `"suggestion": "single fix"` (единственное число)
+- [ ] Или в коде брать `suggestions[0]` если массив
+- [ ] Синхронизировать Issue.suggestion с промптом
+
+**Файлы:** validator/validate.py:169, 239
+
+---
+
+### QW-6: Исправить files_checked ✅
+
+**Проблема:**
+```python
+# validator/validate.py:281
+files_checked=len(self.files_order)  # Всегда весь список!
+# Даже если валидировали один файл через --file
+```
+
+**Решение:**
+- [ ] Добавить счетчик `self.files_validated = 0`
+- [ ] Инкрементировать в `validate_file()`
+- [ ] Использовать в отчете
+
+**Файлы:** validator/validate.py:281, 60-106
+
+---
+
+### QW-7: Добавить retry логику в OllamaClient 🔥
+
+**Проблема:**
+```python
+# converter/ollama_client.py:60-93
+# Только ОДИН try-except, нет повторных попыток!
+# TODO_v2.md требует: max_retries=3, exponential backoff
+```
+
+**Решение:**
+- [ ] Обернуть в `for attempt in range(self.max_retries)`
+- [ ] Exponential backoff: `wait_time = 2 ** attempt`
+- [ ] Логировать каждую попытку
+- [ ] Обработать Timeout, ConnectionError отдельно
+- [ ] Обновить статистику (failed_requests)
+
+**Файлы:** converter/ollama_client.py:31-94
+
+**Пример из TODO_v2.md:**
+```python
+for attempt in range(self.max_retries):
+    try:
+        response = requests.post(...)
+        return result
+    except requests.exceptions.Timeout:
+        if attempt < self.max_retries - 1:
+            wait_time = 2 ** attempt  # 1s, 2s, 4s
+            time.sleep(wait_time)
+    # ... другие исключения
+```
+
+---
+
+### QW-8: Поддержка кириллицы в валидации ✅
+
+**Проблема:**
+```python
+# validator/rules.py:292
+stat_block_pattern = re.compile(r'\*\*[A-Z][^*]+\*\*')  # [A-Z]!
+# Не ловит русские имена: **Гоблин**, **Дракон**
+```
+
+**Решение:**
+- [ ] Заменить `[A-Z]` на `[\p{Lu}]` (Unicode uppercase) или `[A-ZА-ЯЁ]`
+- [ ] Использовать библиотеку `regex` вместо `re` для Unicode
+- [ ] Тесты с русскими именами
+
+**Файлы:** validator/rules.py:292
+
+---
+
+### QW-9: Улучшить детектор таблиц ✅
+
+**Проблема:**
+```python
+# validator/validate.py:192, md_converter.py:76
+if '|' in line:  # Реагирует на код-блоки!
+# Пример: в ```python print("|") ``` тоже детектируется
+```
+
+**Решение:**
+- [ ] Отслеживать состояние `in_code_block` (ограждения ``` ... ```)
+- [ ] Игнорировать строки внутри код-блоков
+- [ ] Тесты с таблицами внутри/снаружи код-блоков
+
+**Файлы:** validator/validate.py:178-212, converter/md_converter.py:61-97
+
+---
+
+### ✅ DoD для Quick Wins:
+
+После выполнения ВСЕХ Quick Wins:
+- ✅ Все 9 исправлений сделаны
+- ✅ `make build` работает без ошибок
+- ✅ `make validate` работает корректно
+- ✅ `make logs` показывает логи
+- ✅ Коммит: `"fix: critical issues from CODE_AUDIT (QW-1 to QW-9)"`
+
+---
+
+## Фаза 0: Инициализация Проекта (ЗАВЕРШЕНА ✅)
 
 **Цель:** Создать профессиональную структуру проекта с правильными настройками
 

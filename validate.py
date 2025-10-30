@@ -6,15 +6,11 @@ import logging
 import argparse
 from pathlib import Path
 
-# Setup logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='[%(levelname)s] %(asctime)s - %(name)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
-
 from converter.config_loader import ConfigLoader
+from converter.logging_setup import setup_logging
 from validator.validate import MDValidator
+
+logger = logging.getLogger(__name__)
 
 
 def setup_argparse():
@@ -60,20 +56,23 @@ def main():
     """Main validation script."""
     args = setup_argparse()
 
-    if args.verbose:
-        logging.getLogger().setLevel(logging.DEBUG)
-
     # Load configuration
-    logger.info("Loading configuration...")
     try:
         config_loader = ConfigLoader(args.config)
         config = config_loader.load()
     except FileNotFoundError as e:
+        # Basic logging before config is loaded
+        logging.basicConfig(level=logging.INFO)
         logger.error(f"Configuration error: {e}")
         return 1
     except Exception as e:
+        logging.basicConfig(level=logging.INFO)
         logger.error(f"Failed to load config: {e}")
         return 1
+
+    # Setup logging from config
+    setup_logging(config, verbose=args.verbose)
+    logger.info("Loading configuration...")
 
     # Enable/disable LLM validation
     if args.llm:

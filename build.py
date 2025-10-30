@@ -8,16 +8,12 @@ import subprocess
 from pathlib import Path
 from typing import Optional
 
-# Setup logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='[%(levelname)s] %(asctime)s - %(name)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
-
 from converter.config_loader import ConfigLoader
 from converter.ollama_client import OllamaClient
 from converter.md_converter import MDtoLaTeXConverter
+from converter.logging_setup import setup_logging
+
+logger = logging.getLogger(__name__)
 
 
 def setup_argparse():
@@ -62,17 +58,19 @@ def main():
     """Main build script."""
     args = setup_argparse()
 
-    if args.verbose:
-        logging.getLogger().setLevel(logging.DEBUG)
-
     # Load configuration
-    logger.info("Loading configuration...")
     try:
         config_loader = ConfigLoader(args.config)
         config = config_loader.load()
     except Exception as e:
+        # Basic logging before config is loaded
+        logging.basicConfig(level=logging.INFO)
         logger.error(f"Failed to load config: {e}")
         return 1
+
+    # Setup logging from config
+    setup_logging(config, verbose=args.verbose)
+    logger.info("Loading configuration...")
 
     # Get file list
     if args.file:
@@ -159,9 +157,9 @@ def main():
             traceback.print_exc()
         return 1
 
-    # Create main.tex that includes all chapter files
-    main_tex = build_dir / 'main.tex'
-    logger.info(f"Creating main.tex: {main_tex}")
+    # Create output.tex that includes all chapter files
+    output_tex = build_dir / 'output.tex'
+    logger.info(f"Creating output.tex: {output_tex}")
 
     try:
         # Read template (preamble)
@@ -182,11 +180,11 @@ def main():
 
         includes_text = '\n'.join(includes)
 
-        # Create full main.tex
+        # Create full output.tex
         full_tex = f"{template}\n\n{includes_text}\n\n\\end{{document}}\n"
 
-        # Write main.tex
-        with open(main_tex, 'w', encoding='utf-8') as f:
+        # Write output.tex
+        with open(output_tex, 'w', encoding='utf-8') as f:
             f.write(full_tex)
 
     except Exception as e:
@@ -199,9 +197,9 @@ def main():
 
     try:
         if args.docker or config['latex'].get('use_docker', False):
-            result = _compile_with_docker(build_dir, main_tex, config)
+            result = _compile_with_docker(build_dir, output_tex, config)
         else:
-            result = _compile_with_xelatex(main_tex, build_dir)
+            result = _compile_with_xelatex(output_tex, build_dir)
 
         if result != 0:
             logger.error("LaTeX compilation failed")

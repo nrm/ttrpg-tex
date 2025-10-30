@@ -271,7 +271,7 @@ class ValidationRules:
         """Check for stat block structure.
 
         TTRPG stat blocks typically have:
-        - Name
+        - Name (in bold, supports English and Russian)
         - Size/Type (e.g., Medium humanoid)
         - AC, HP, Speed
         - Ability scores
@@ -289,7 +289,8 @@ class ValidationRules:
         """
         issues = []
         # Pattern for potential stat block headers (usually bold)
-        stat_block_pattern = re.compile(r'\*\*[A-Z][^*]+\*\*\s*\n', re.MULTILINE)
+        # Supports both English [A-Z] and Russian [А-ЯЁ]
+        stat_block_pattern = re.compile(r'\*\*[A-ZА-ЯЁ][^*]+\*\*\s*\n', re.MULTILINE | re.UNICODE)
 
         matches = list(stat_block_pattern.finditer(content))
         for match in matches:

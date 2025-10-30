@@ -42,6 +42,7 @@ class MDValidator:
         self.validation_config = config.get('validation', {})
         self.files_order = config.get('files', [])
         self.issues: List[Issue] = []
+        self.files_validated = 0  # Counter for actually validated files
         self.llm_client: Optional[OllamaClient] = None
         self.llm_validations_count = 0
         self.llm_errors_count = 0
@@ -77,6 +78,7 @@ class MDValidator:
 
         logger.info(f"Validating: {filepath}")
         file_issues = []
+        self.files_validated += 1  # Increment counter for validated file
 
         # Run all non-LLM rules
         if self.validation_config.get('check_headers_hierarchy'):
@@ -179,16 +181,29 @@ class MDValidator:
     def _extract_tables(content: str) -> List[tuple]:
         """Extract markdown tables from content.
 
+        Ignores code blocks (``` ... ```) to avoid false positives.
+
         Returns:
             List of (table_text, line_number) tuples
         """
         tables = []
         lines = content.split('\n')
         in_table = False
+        in_code_block = False
         table_start = 0
         table_lines = []
 
         for line_num, line in enumerate(lines):
+            # Track code blocks
+            if line.strip().startswith('```'):
+                in_code_block = not in_code_block
+                continue
+
+            # Skip table detection inside code blocks
+            if in_code_block:
+                continue
+
+            # Table detection (outside code blocks)
             if '|' in line:
                 if not in_table:
                     in_table = True
@@ -236,7 +251,7 @@ Respond with JSON:
 {{
   "has_issues": true/false,
   "errors": ["list of errors found"],
-  "suggestions": ["list of fixes"],
+  "suggestion": "main fix suggestion",
   "severity": "error|warning|info"
 }}"""
 
@@ -248,14 +263,21 @@ Respond with JSON:
             response_text: Raw response from LLM
 
         Returns:
-            Parsed result dictionary
+            Parsed result dictionary with keys: has_issues, errors, suggestion, severity
         """
         try:
             # Try to extract JSON from response
             import re
             json_match = re.search(r'\{.*\}', response_text, re.DOTALL)
             if json_match:
-                return json.loads(json_match.group(0))
+                parsed = json.loads(json_match.group(0))
+                # Ensure 'suggestion' is a string (not array)
+                if 'suggestions' in parsed and isinstance(parsed['suggestions'], list):
+                    parsed['suggestion'] = parsed['suggestions'][0] if parsed['suggestions'] else ""
+                    del parsed['suggestions']
+                if 'suggestion' not in parsed:
+                    parsed['suggestion'] = ""
+                return parsed
         except (json.JSONDecodeError, AttributeError):
             pass
 
@@ -263,7 +285,8 @@ Respond with JSON:
         return {
             "has_issues": "error" in response_text.lower() or "issue" in response_text.lower(),
             "errors": [line.strip() for line in response_text.split('\n') if line.strip()],
-            "suggestion": ""
+            "suggestion": "",
+            "severity": "warning"
         }
 
     def get_report(self) -> ValidationReport:
@@ -278,7 +301,7 @@ Respond with JSON:
 
         return ValidationReport(
             timestamp=datetime.now().isoformat(),
-            files_checked=len(self.files_order),
+            files_checked=self.files_validated,  # Use actual count, not config list
             total_issues=len(self.issues),
             errors=error_count,
             warnings=warning_count,
