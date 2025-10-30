@@ -1,0 +1,73 @@
+[project]
+name = "ttrpg-latex-builder"
+version = "0.1.0"
+description = "Convert TTRPG books from Markdown to PDF via LaTeX and Ollama"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "TTRPG Project", email = "dev@example.com"}
+]
+keywords = ["ttrpg", "markdown", "latex", "pdf", "ollama", "converter"]
+
+dependencies = [
+    "PyYAML>=6.0",
+    "requests>=2.31.0",
+    "mistune>=3.0.0",
+    "Jinja2>=3.1.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "black>=22.0",
+    "flake8>=4.0",
+    "mypy>=0.950",
+]
+
+[project.urls]
+Homepage = "https://github.com/your-org/ttrpg-latex-builder"
+Documentation = "https://github.com/your-org/ttrpg-latex-builder#readme"
+Repository = "https://github.com/your-org/ttrpg-latex-builder.git"
+"Bug Tracker" = "https://github.com/your-org/ttrpg-latex-builder/issues"
+
+[tool.black]
+line-length = 120
+target-version = ['py38']
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 120
+skip_gitignore = true
+known_first_party = ["converter", "validator"]
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-v --strict-markers"
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
