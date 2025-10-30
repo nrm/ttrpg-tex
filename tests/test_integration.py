@@ -86,8 +86,8 @@ def test_validation():
 
 
 def test_conversion():
-    """Test 4: Conversion to LaTeX works."""
-    logger.info("Test 4: Testing conversion...")
+    """Test 4: Conversion to LaTeX works (separate chapter files)."""
+    logger.info("Test 4: Testing conversion to chapter files...")
     try:
         config = ConfigLoader()
         config.load()
@@ -104,9 +104,10 @@ def test_conversion():
 
         converter = MDtoLaTeXConverter(client, max_input_tokens=max_input_tokens, system_prompt=system_prompt)
 
-        for test_file in TEST_FILES:
+        chapter_count = 0
+        for idx, test_file in enumerate(TEST_FILES):
             if test_file.exists():
-                logger.info(f"  Converting {test_file.name}...")
+                logger.info(f"  Converting {test_file.name} → chapter_{idx:02d}.tex...")
                 latex = converter.convert_file(str(test_file))
 
                 # Check that we got LaTeX back
@@ -114,8 +115,10 @@ def test_conversion():
                 assert "\\documentclass" in latex or "\\section" in latex, "Invalid LaTeX output"
 
                 logger.info(f"    Generated {len(latex)} chars of LaTeX")
+                chapter_count += 1
 
-        logger.info("✓ Conversion works")
+        assert chapter_count > 0, "No chapters were converted"
+        logger.info(f"✓ Conversion works ({chapter_count} chapters)")
         return True
     except Exception as e:
         logger.error(f"✗ Conversion failed: {e}")

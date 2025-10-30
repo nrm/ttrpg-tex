@@ -124,19 +124,33 @@ def main():
     system_prompt = config_loader.get('api.system_prompt', "")
     converter = MDtoLaTeXConverter(ollama_client, max_input_tokens=max_input_tokens, system_prompt=system_prompt)
 
-    # Convert files
-    latex_content = ""
+    # Prepare output directories
+    build_dir = Path(config['paths']['build'])
+    output_dir = build_dir / 'output'
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    # Convert files to separate .tex files
+    chapter_files = []
     try:
-        for filepath in files_to_process:
+        for idx, filepath in enumerate(files_to_process):
             path = Path(filepath)
             if not path.exists():
                 logger.warning(f"File not found: {filepath}")
                 continue
 
+            logger.info(f"Converting {path.name}...")
             latex_chunk = converter.convert_file(filepath)
-            latex_content += "\n" + latex_chunk + "\n"
 
-        logger.info("Conversion completed")
+            # Save to individual chapter file
+            chapter_name = f"chapter_{idx:02d}.tex"
+            chapter_path = output_dir / chapter_name
+            with open(chapter_path, 'w', encoding='utf-8') as f:
+                f.write(latex_chunk)
+
+            chapter_files.append(chapter_name)
+            logger.info(f"  ✓ Saved to {chapter_path.relative_to(build_dir)}")
+
+        logger.info(f"Conversion completed: {len(chapter_files)} files converted")
 
     except Exception as e:
         logger.error(f"Conversion failed: {e}")
@@ -145,53 +159,34 @@ def main():
             traceback.print_exc()
         return 1
 
-    # Prepare LaTeX document
-    build_dir = Path(config['paths']['build'])
-    build_dir.mkdir(parents=True, exist_ok=True)
-
-    output_tex = build_dir / 'output.tex'
-    logger.info(f"Writing LaTeX: {output_tex}")
+    # Create main.tex that includes all chapter files
+    main_tex = build_dir / 'main.tex'
+    logger.info(f"Creating main.tex: {main_tex}")
 
     try:
-        # Read template
+        # Read template (preamble)
         template_path = Path(config['latex']['template'])
         with open(template_path, 'r', encoding='utf-8') as f:
             template = f.read()
 
-        # Clean up LaTeX content from duplicate preamble commands
+        # Remove \end{document} from template if present (we'll add it at the end)
         import re
-        clean_content = latex_content
-        # Remove any \documentclass declarations
-        clean_content = re.sub(r'\\documentclass\s*\{[^}]*\}', '', clean_content, flags=re.MULTILINE)
-        # Remove any \usepackage commands (should be in template) - handle nested braces
-        clean_content = re.sub(r'\\usepackage\s*(?:\[[^\]]*\])?\s*\{[^}]*\}', '', clean_content, flags=re.MULTILINE)
-        # Remove any \geometry or other preamble commands
-        clean_content = re.sub(r'\\geometry\s*\{[^}]*\}', '', clean_content, flags=re.MULTILINE)
-        # Remove any duplicate \begin{document}
-        clean_content = re.sub(r'\\begin\s*\{document\}', '', clean_content, flags=re.MULTILINE)
-        # Remove any \end{document} to avoid duplication
-        clean_content = re.sub(r'\\end\s*\{document\}', '', clean_content, flags=re.MULTILINE)
-        # Remove maketitle command
-        clean_content = re.sub(r'\\maketitle', '', clean_content, flags=re.MULTILINE)
-        # Clean up lines with only LaTeX preamble (title, author, date at beginning of content)
-        lines = clean_content.split('\n')
-        filtered_lines = []
-        for line in lines:
-            # Skip lines that are just preamble commands
-            if re.match(r'\s*(\\title|\\author|\\date|\\usepackage|\\documentclass)\s*', line):
-                continue
-            filtered_lines.append(line)
-        clean_content = '\n'.join(filtered_lines)
-        # Clean up multiple blank lines
-        clean_content = re.sub(r'\n\n\n+', '\n\n', clean_content)
-        # Clean up extra whitespace
-        clean_content = clean_content.strip()
+        template = re.sub(r'\\end\s*\{document\}\s*', '', template)
+        template = template.rstrip()
 
-        # Insert content
-        full_tex = template + '\n' + clean_content + '\n\\end{document}\n'
+        # Build content that includes all chapter files
+        includes = []
+        for chapter_file in chapter_files:
+            # Use \input for including chapter files (no page breaks)
+            includes.append(f"\\input{{output/{chapter_file}}}")
 
-        # Write to build directory
-        with open(output_tex, 'w', encoding='utf-8') as f:
+        includes_text = '\n'.join(includes)
+
+        # Create full main.tex
+        full_tex = f"{template}\n\n{includes_text}\n\n\\end{{document}}\n"
+
+        # Write main.tex
+        with open(main_tex, 'w', encoding='utf-8') as f:
             f.write(full_tex)
 
     except Exception as e:
@@ -204,9 +199,9 @@ def main():
 
     try:
         if args.docker or config['latex'].get('use_docker', False):
-            result = _compile_with_docker(build_dir, output_tex, config)
+            result = _compile_with_docker(build_dir, main_tex, config)
         else:
-            result = _compile_with_xelatex(output_tex, build_dir)
+            result = _compile_with_xelatex(main_tex, build_dir)
 
         if result != 0:
             logger.error("LaTeX compilation failed")
