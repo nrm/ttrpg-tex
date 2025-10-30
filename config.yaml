@@ -1,0 +1,61 @@
+project:
+  name: "TTRPG LaTeX Converter"
+  description: "Convert Markdown TTRPG books to PDF via LaTeX"
+  version: "0.1.0"
+
+# Files to process in order
+files:
+  - src/PointsOfLight-00.md
+  - src/PointsOfLight-01.md
+  - src/PointsOfLight-02.1.md
+  - src/PointsOfLight-02.2.md
+  - src/PointsOfLight-03.1.md
+  - src/PointsOfLight-03.2.md
+  - src/PointsOfLight-04.md
+
+# Ollama API configuration
+api:
+  provider: ollama
+  url: http://172.20.180.215:11434/v1
+  key: ollama
+  model: gemma3:27b
+  temperature: 0.2
+  # Token limits to prevent context overflow
+  max_chunk_tokens: 6000
+  response_timeout_seconds: 120
+
+# Validation settings
+validation:
+  enabled: true
+  chunk_by_headers: true
+  check_headers_hierarchy: true
+  check_tables_structure: true
+  check_hex_codes: true
+  llm_validate_tables: true
+  llm_validate_stat_blocks: true
+  max_retries: 3
+
+# LaTeX compilation settings
+latex:
+  compiler: xelatex
+  use_docker: true
+  docker_image: ttrpg-latex:latest
+  output_format: pdf
+  # LaTeX encoding and language
+  encoding: utf-8
+  language: russian
+  template: templates/base.tex
+
+# Output directories
+paths:
+  build: build/
+  output_tex: build/output.tex
+  output_pdf: build/output.pdf
+  validation_report: build/validation_report.json
+  logs: build/logs/
+
+# Logging
+logging:
+  level: INFO
+  format: "[%(levelname)s] %(asctime)s - %(name)s - %(message)s"
+  file: build/logs/converter.log

@@ -1,0 +1,873 @@
+{
+  "timestamp": "2025-10-30T17:49:17.212723",
+  "files_checked": 7,
+  "total_issues": 70,
+  "errors": 1,
+  "warnings": 69,
+  "infos": 0,
+  "issues": [
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 1309 appears 4 times",
+      "location": {
+        "file": "src/PointsOfLight-01.md",
+        "lines": [
+          37,
+          93,
+          137,
+          231
+        ],
+        "context": "Hex code: 1309"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 1204 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-01.md",
+        "lines": [
+          37,
+          227
+        ],
+        "context": "Hex code: 1204"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 1412 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-01.md",
+        "lines": [
+          37,
+          252
+        ],
+        "context": "Hex code: 1412"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 1816 appears 3 times",
+      "location": {
+        "file": "src/PointsOfLight-01.md",
+        "lines": [
+          94,
+          262,
+          277
+        ],
+        "context": "Hex code: 1816"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 0715 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-01.md",
+        "lines": [
+          195,
+          209
+        ],
+        "context": "Hex code: 0715"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 0908 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-01.md",
+        "lines": [
+          199,
+          258
+        ],
+        "context": "Hex code: 0908"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 1104 appears 3 times",
+      "location": {
+        "file": "src/PointsOfLight-01.md",
+        "lines": [
+          215,
+          229,
+          229
+        ],
+        "context": "Hex code: 1104"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 1709 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-01.md",
+        "lines": [
+          223,
+          264
+        ],
+        "context": "Hex code: 1709"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 1318 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-01.md",
+        "lines": [
+          223,
+          244
+        ],
+        "context": "Hex code: 1318"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 1617 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-01.md",
+        "lines": [
+          256,
+          281
+        ],
+        "context": "Hex code: 1617"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 2216 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-01.md",
+        "lines": [
+          299,
+          309
+        ],
+        "context": "Hex code: 2216"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-01.md",
+        "line": 94
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-01.md",
+        "line": 96
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-01.md",
+        "line": 98
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-01.md",
+        "line": 100
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-01.md",
+        "line": 102
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-01.md",
+        "line": 107
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-01.md",
+        "line": 109
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-01.md",
+        "line": 111
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-01.md",
+        "line": 113
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-02.1.md",
+        "line": 36
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-02.1.md",
+        "line": 38
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-02.1.md",
+        "line": 40
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-02.1.md",
+        "line": 42
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-02.1.md",
+        "line": 44
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-02.1.md",
+        "line": 46
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-02.1.md",
+        "line": 53
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-02.1.md",
+        "line": 55
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-02.1.md",
+        "line": 57
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-02.1.md",
+        "line": 59
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-02.1.md",
+        "line": 112
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-02.1.md",
+        "line": 114
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-02.1.md",
+        "line": 116
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-02.1.md",
+        "line": 173
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-02.1.md",
+        "line": 175
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-02.1.md",
+        "line": 177
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "header_hierarchy",
+      "message": "Header level skipped: h2 → h4",
+      "location": {
+        "file": "src/PointsOfLight-02.2.md",
+        "line": 3,
+        "context": "#### 0101 Логово Аркадора"
+      },
+      "suggestion": "Use h3 instead of h4"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 0204 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-02.2.md",
+        "lines": [
+          7,
+          27
+        ],
+        "context": "Hex code: 0204"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 0303 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-02.2.md",
+        "lines": [
+          9,
+          25
+        ],
+        "context": "Hex code: 0303"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 0505 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-02.2.md",
+        "lines": [
+          29,
+          83
+        ],
+        "context": "Hex code: 0505"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 0618 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-02.2.md",
+        "lines": [
+          49,
+          95
+        ],
+        "context": "Hex code: 0618"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 1103 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-02.2.md",
+        "lines": [
+          81,
+          154
+        ],
+        "context": "Hex code: 1103"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 1214 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-02.2.md",
+        "lines": [
+          89,
+          111
+        ],
+        "context": "Hex code: 1214"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 2510 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-02.2.md",
+        "lines": [
+          209,
+          217
+        ],
+        "context": "Hex code: 2510"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 0318 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-03.1.md",
+        "lines": [
+          27,
+          93
+        ],
+        "context": "Hex code: 0318"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "error",
+      "rule": "table_column_mismatch",
+      "message": "Table rows have different column counts: {41, 29}",
+      "location": {
+        "file": "src/PointsOfLight-03.1.md",
+        "line_start": 27,
+        "line_end": 29
+      },
+      "suggestion": "Ensure all table rows have the same number of | separators"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 0318 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-03.2.md",
+        "lines": [
+          15,
+          39
+        ],
+        "context": "Hex code: 0318"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 1000 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-03.2.md",
+        "lines": [
+          21,
+          21
+        ],
+        "context": "Hex code: 1000"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 2000 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-03.2.md",
+        "lines": [
+          21,
+          89
+        ],
+        "context": "Hex code: 2000"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 0915 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-03.2.md",
+        "lines": [
+          35,
+          51
+        ],
+        "context": "Hex code: 0915"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 1318 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-03.2.md",
+        "lines": [
+          65,
+          79
+        ],
+        "context": "Hex code: 1318"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 1502 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-03.2.md",
+        "lines": [
+          87,
+          117
+        ],
+        "context": "Hex code: 1502"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 1611 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-03.2.md",
+        "lines": [
+          95,
+          101
+        ],
+        "context": "Hex code: 1611"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 2005 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-03.2.md",
+        "lines": [
+          111,
+          117
+        ],
+        "context": "Hex code: 2005"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 2104 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-03.2.md",
+        "lines": [
+          113,
+          115
+        ],
+        "context": "Hex code: 2104"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 2404 appears 3 times",
+      "location": {
+        "file": "src/PointsOfLight-03.2.md",
+        "lines": [
+          117,
+          135,
+          141
+        ],
+        "context": "Hex code: 2404"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 0101 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-04.md",
+        "lines": [
+          11,
+          102
+        ],
+        "context": "Hex code: 0101"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 0707 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-04.md",
+        "lines": [
+          11,
+          122
+        ],
+        "context": "Hex code: 0707"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 1806 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-04.md",
+        "lines": [
+          11,
+          162
+        ],
+        "context": "Hex code: 1806"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 0901 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-04.md",
+        "lines": [
+          11,
+          130
+        ],
+        "context": "Hex code: 0901"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 0712 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-04.md",
+        "lines": [
+          11,
+          126
+        ],
+        "context": "Hex code: 0712"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 1702 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-04.md",
+        "lines": [
+          11,
+          154
+        ],
+        "context": "Hex code: 1702"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 0112 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-04.md",
+        "lines": [
+          11,
+          110
+        ],
+        "context": "Hex code: 0112"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 1002 appears 4 times",
+      "location": {
+        "file": "src/PointsOfLight-04.md",
+        "lines": [
+          120,
+          134,
+          152,
+          152
+        ],
+        "context": "Hex code: 1002"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "hex_codes_duplicates",
+      "message": "Hex code 1006 appears 2 times",
+      "location": {
+        "file": "src/PointsOfLight-04.md",
+        "lines": [
+          136,
+          138
+        ],
+        "context": "Hex code: 1006"
+      },
+      "suggestion": "Check if these duplicates are intentional"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-04.md",
+        "line": 28
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-04.md",
+        "line": 30
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-04.md",
+        "line": 32
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-04.md",
+        "line": 34
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    },
+    {
+      "severity": "warning",
+      "rule": "table_missing_separator",
+      "message": "Table missing separator line (with ---)",
+      "location": {
+        "file": "src/PointsOfLight-04.md",
+        "line": 36
+      },
+      "suggestion": "Add separator line: | --- | --- |"
+    }
+  ],
+  "llm_validations": 0,
+  "llm_errors": 7
+}

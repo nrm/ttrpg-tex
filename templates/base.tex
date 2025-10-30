@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper,twoside]{book}
+
+% Encoding and fonts (XeLaTeX native - no inputenc needed)
+\usepackage{fontspec}
+\usepackage[english,russian]{babel}
+
+% Set default fonts
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+
+% Page setup
+\usepackage[left=2cm,right=2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% Typography
+\usepackage{microtype}
+\usepackage{csquotes}
+\usepackage[hidelinks]{hyperref}
+
+% Tables
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{colortbl}
+
+% Table setup
+\setlength{\parskip}{0.5em}
+\renewcommand{\arraystretch}{1.2}
+
+% Code/Monospace
+\usepackage{listings}
+\usepackage{fancyvrb}
+
+% Lists
+\usepackage{enumitem}
+\setlist[enumerate]{leftmargin=*}
+\setlist[itemize]{leftmargin=*}
+
+% Sections
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}
+  {\chaptertitlename\ \thechapter}{20pt}
+  {\Huge}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries}
+  {\thesection}{1em}
+  {}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}
+  {\thesubsection}{1em}
+  {}
+
+% Header and footer
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[RE]{\leftmark}
+\fancyhead[LO]{\rightmark}
+
+% Colors for tables
+\definecolor{headercolor}{gray}{0.9}
+\definecolor{alternaterow}{gray}{0.95}
+
+% Title page
+\title{}
+\author{}
+\date{\today}
+
+% Begin document
+\begin{document}

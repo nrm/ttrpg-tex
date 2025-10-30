@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  latex-compiler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/data
+    working_dir: /data
+    environment:
+      - TEXINPUTS=/data/templates:
+    command: xelatex -interaction=nonstopmode -output-directory=./build ./build/output.tex
