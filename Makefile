@@ -106,15 +106,9 @@ validation-report: ## Show validation report
 		python3 -m json.tool build/validation_report.json | head -50; \
 	fi
 
-test: ## Run basic tests
-	@echo "$(CYAN)Running tests...$(NC)"
-	@if [ ! -d tests ]; then \
-		echo "$(YELLOW)No tests directory found$(NC)"; \
-		echo "$(CYAN)Checking Ollama connection...$(NC)"; \
-		@python3 -c "from converter.ollama_client import OllamaClient; c = OllamaClient('http://172.20.180.215:11434/v1', 'gemma3:27b'); print('✓ Ollama API healthy' if c.health_check() else '✗ Ollama API not available')" 2>/dev/null || echo "$(RED)✗ Cannot connect to Ollama$(NC)"; \
-	else \
-		pytest tests/ -v; \
-	fi
+test: ## Run integration tests
+	@echo "$(CYAN)Running integration tests...$(NC)"
+	@python3 tests/test_integration.py
 
 # Git operations
 commit-demo: clean ## Commit demo (test only)
