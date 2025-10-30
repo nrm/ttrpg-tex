@@ -9,11 +9,11 @@ from typing import Dict, Any
 class ConfigLoader:
     """Load and manage YAML configuration."""
 
-    def __init__(self, config_path: str = "config.yaml"):
+    def __init__(self, config_path: str = ".env"):
         """Initialize config loader.
 
         Args:
-            config_path: Path to config.yaml file
+            config_path: Path to .env file (YAML format)
         """
         self.config_path = Path(config_path)
         self.config: Dict[str, Any] = {}

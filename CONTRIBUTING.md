@@ -117,7 +117,7 @@ def validate_file(self, filepath: str, auto_fix: bool = False) -> List[Issue]:
     # ... rest of code ...
 ```
 
-3. **Добавить в `config.yaml`:**
+3. **Добавить в `.env`:**
 
 ```yaml
 validation:
@@ -128,7 +128,7 @@ validation:
 ### Добавить новый LaTeX шаблон
 
 1. **Создать файл `templates/my-template.tex`**
-2. **Обновить `config.yaml`:**
+2. **Обновить `.env`:**
 
 ```yaml
 latex:

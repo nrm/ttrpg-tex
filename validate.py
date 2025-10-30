@@ -25,8 +25,8 @@ def setup_argparse():
     )
     parser.add_argument(
         '--config',
-        default='config.yaml',
-        help='Path to config.yaml (default: config.yaml)'
+        default='.env',
+        help='Path to .env configuration file (default: .env)'
     )
     parser.add_argument(
         '--file',

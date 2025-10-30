@@ -33,7 +33,7 @@ uv pip install -r requirements.txt
 
 ### 2. Конфигурация
 
-Отредактировать `config.yaml`:
+Отредактировать `.env`:
 ```yaml
 api:
   url: http://172.20.180.215:11434/v1  # URL вашего Ollama сервера
@@ -83,7 +83,8 @@ ttrpg-tex/
 ├── .gitignore                # Git исключения
 ├── Makefile                  # Команды для разработки
 │
-├── config.yaml               # Конфигурация проекта
+├── .env                      # Конфигурация проекта (YAML формат)
+├── .env.example              # Пример конфигурации
 ├── requirements.txt          # Python зависимости
 │
 ├── Dockerfile                # Docker образ для LaTeX
@@ -270,8 +271,10 @@ grep "INFO\|ERROR\|WARNING" build/logs/converter.log | wc -l
 
 ## 🔑 Переменные окружения
 
+Переменные окружения можно установить перед запуском скрипта (они переопределяют значения из `.env`):
+
 ```bash
-# Ollama URL (опционально переопределить config.yaml)
+# Ollama URL
 export OLLAMA_URL=http://172.20.180.215:11434/v1
 
 # Модель Ollama
@@ -285,7 +288,7 @@ export OLLAMA_TIMEOUT=120
 
 ### Проблема: Timeout при подключении к Ollama
 
-**Решение**: Увеличить `response_timeout_seconds` в `config.yaml`
+**Решение**: Увеличить `response_timeout_seconds` в `.env`
 ```yaml
 api:
   response_timeout_seconds: 180  # увеличить с 120
@@ -335,7 +338,7 @@ if self.validation_config.get('check_my_rule'):
 ### Создать новый LaTeX шаблон
 
 1. Создать `templates/custom.tex`
-2. Обновить `config.yaml`:
+2. Обновить `.env`:
 ```yaml
 latex:
   template: templates/custom.tex
