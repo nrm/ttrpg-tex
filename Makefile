@@ -86,10 +86,6 @@ clean-all: clean ## Clean everything including Docker images
 	@echo "$(GREEN)✓ Full cleanup complete$(NC)"
 
 # Development
-demo: ## Run demo to show project capabilities
-	@echo "$(CYAN)Running demo...$(NC)"
-	@python3 demo_build.py
-
 logs: ## Show last 50 lines of conversion log
 	@if [ ! -f build/logs/converter.log ]; then \
 		echo "$(YELLOW)No log file found$(NC)"; \
