@@ -52,7 +52,7 @@ git checkout -b fix/my-bug
 make validate
 
 # Собрать PDF
-make build-single FILE=src/PointsOfLight-00.md
+make build-single FILE=input_md/PointsOfLight-00.md
 
 # Смотреть логи
 make logs
@@ -160,14 +160,14 @@ def _post_process_latex(latex: str) -> str:
 ```bash
 make validate
 make validate-llm
-make validate-file FILE=src/PointsOfLight-01.md
+make validate-file FILE=input_md/PointsOfLight-01.md
 ```
 
 ### Запустить конвертацию
 
 ```bash
 # Собрать одиночный файл
-make build-single FILE=src/PointsOfLight-00.md
+make build-single FILE=input_md/PointsOfLight-00.md
 
 # Собрать все файлы
 make build

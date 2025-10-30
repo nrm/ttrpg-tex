@@ -48,7 +48,7 @@ api:
 python3 validate.py
 
 # Валидировать один файл
-python3 validate.py --file src/PointsOfLight-00.md
+python3 validate.py --file input_md/PointsOfLight-00.md
 
 # С LLM-assisted проверкой
 python3 validate.py --llm
@@ -64,7 +64,7 @@ cat build/validation_report.json
 python3 build.py
 
 # Собрать один файл
-python3 build.py --file src/PointsOfLight-00.md
+python3 build.py --file input_md/PointsOfLight-00.md
 
 # Пропустить валидацию
 python3 build.py --skip-validation
@@ -90,7 +90,7 @@ ttrpg-tex/
 ├── Dockerfile                # Docker образ для LaTeX
 ├── docker-compose.yml        # Docker Compose конфиг
 │
-├── src/                      # Исходные Markdown файлы
+├── input_md/                 # Входные Markdown файлы
 │   ├── PointsOfLight-00.md
 │   ├── PointsOfLight-01.md
 │   └── ...

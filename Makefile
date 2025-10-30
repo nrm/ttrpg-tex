@@ -28,10 +28,10 @@ validate: ## Validate all markdown files
 	@python3 validate.py
 	@echo "$(GREEN)✓ Validation complete$(NC)"
 
-validate-file: ## Validate single file (use FILE=src/PointsOfLight-00.md)
+validate-file: ## Validate single file (use FILE=input_md/PointsOfLight-00.md)
 	@if [ -z "$(FILE)" ]; then \
 		echo "$(RED)Error: FILE not specified$(NC)"; \
-		echo "Usage: make validate-file FILE=src/PointsOfLight-00.md"; \
+		echo "Usage: make validate-file FILE=input_md/PointsOfLight-00.md"; \
 		exit 1; \
 	fi
 	@echo "$(CYAN)Validating $(FILE)...$(NC)"
@@ -54,10 +54,10 @@ build: ## Build complete PDF from all files
 		exit 1; \
 	fi
 
-build-single: ## Build single file PDF (use FILE=src/PointsOfLight-00.md)
+build-single: ## Build single file PDF (use FILE=input_md/PointsOfLight-00.md)
 	@if [ -z "$(FILE)" ]; then \
 		echo "$(RED)Error: FILE not specified$(NC)"; \
-		echo "Usage: make build-single FILE=src/PointsOfLight-00.md"; \
+		echo "Usage: make build-single FILE=input_md/PointsOfLight-00.md"; \
 		exit 1; \
 	fi
 	@echo "$(CYAN)Building PDF from $(FILE)...$(NC)"

@@ -18,7 +18,7 @@ The content is structured as a series of detailed game setting documents contain
 
 ```
 ttrpg-tex/
-├── src/
+├── input_md/
 │   ├── PointsOfLight-00.md      # Introduction and overview
 │   ├── PointsOfLight-01.md      # Wildlands region
 │   ├── PointsOfLight-02.1.md    # Southlands region (part 1)

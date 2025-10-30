@@ -132,7 +132,7 @@ make docker-build
 make validate
 
 # Сборка PDF
-make build-single FILE=src/PointsOfLight-00.md
+make build-single FILE=input_md/PointsOfLight-00.md
 
 # Помощь
 make help

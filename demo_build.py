@@ -15,7 +15,7 @@ def main():
 
     # Load configuration
     logger.info("1. Loading configuration...")
-    config_loader = ConfigLoader('config.yaml')
+    config_loader = ConfigLoader('.env')
     config = config_loader.load()
     logger.info(f"   ✓ Config loaded")
     logger.info(f"   - Files to process: {len(config['files'])}")
@@ -97,7 +97,7 @@ def main():
        $ python3 build.py
 
        Or build single file:
-       $ python3 build.py --file src/PointsOfLight-00.md
+       $ python3 build.py --file input_md/PointsOfLight-00.md
 
        With Docker:
        $ python3 build.py --docker
