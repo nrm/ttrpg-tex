@@ -14,7 +14,7 @@ help: ## Show this help message
 # Installation
 install: ## Install Python dependencies
 	@echo "$(CYAN)Installing dependencies...$(NC)"
-	@uv pip install -r requirements.txt
+	@uv pip install .
 	@echo "$(GREEN)✓ Dependencies installed$(NC)"
 
 docker-build: ## Build Docker image for LaTeX compilation

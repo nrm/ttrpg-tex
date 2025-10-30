@@ -28,7 +28,7 @@ source .venv/bin/activate  # Linux/Mac
 .venv\Scripts\activate     # Windows
 
 # Установить зависимости
-uv pip install -r requirements.txt
+uv pip install .
 ```
 
 ### 2. Конфигурация
@@ -85,7 +85,7 @@ ttrpg-tex/
 │
 ├── .env                      # Конфигурация проекта (YAML формат)
 ├── .env.example              # Пример конфигурации
-├── requirements.txt          # Python зависимости
+├── pyproject.toml            # Зависимости и метаданные проекта
 │
 ├── Dockerfile                # Docker образ для LaTeX
 ├── docker-compose.yml        # Docker Compose конфиг
